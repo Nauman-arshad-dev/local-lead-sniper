@@ -1,0 +1,5 @@
+# Local Lead Sniper needs nothing beyond the Python 3.10+ standard library.
+# (urllib, ssl, socket, html.parser, json, csv, unittest). No API keys, no third-party audit services.
+#
+# There is intentionally nothing to install here. `pip install -r requirements-skill.txt` is a no-op,
+# kept so the skill matches the standard Agensi skill layout.

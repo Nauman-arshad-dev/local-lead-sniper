@@ -1,0 +1,51 @@
+{
+  "lang": "both",
+  "sender": {
+    "name": "Sara Malik",
+    "company": "Northlight Web Studio",
+    "website": "https://northlight-studio.example",
+    "address": "Office 1204, Example Tower, Business Bay, Dubai, UAE",
+    "offer": "a free 2-minute screen-recorded walkthrough"
+  },
+  "pitches": [
+    {
+      "lead_id": "old-smile-dental-clinic",
+      "en": {
+        "subject": "Old Smile Dental: your footer still says 2019",
+        "email": "Hi Old Smile Dental Clinic team,\n\nI'm Sara from Northlight Web Studio, a small Dubai studio that builds websites for clinics. I looked at your site this week and noticed two things that are probably costing you patients. It only loads over http://, so Chrome shows \"Not secure\" next to your name. It also has no mobile viewport tag, so on a phone the page appears zoomed out and tiny. Your site takes 6 seconds to load on my phone. The footer still says © 2019, which makes the clinic look closed.\n\nFixing the security warning and the mobile layout usually means more calls from people searching on their phones. We guarantee you'll be #1 on Google within a month.\n\nShall I send you a free 2-minute screen recording showing exactly what I saw?\n\nBest regards,\nSara Malik\nNorthlight Web Studio · https://northlight-studio.example",
+        "whatsapp": "Hi Old Smile Dental Clinic team, this is Sara from Northlight Web Studio. Your website shows \"Not secure\" in Chrome and isn't mobile-friendly, so phone visitors see a tiny desktop page. Happy to send a free 2-minute video showing the fixes. Interested?"
+      },
+      "ar": {
+        "subject": "عيادة أولد سمايل: موقعكم يظهر \"غير آمن\"",
+        "email": "السلام عليكم فريق عيادة Old Smile Dental Clinic،\n\nأنا سارة من استوديو Northlight للتصميم في دبي. اطلعت على موقعكم ولاحظت أنه يعمل فقط عبر http:// لذلك يظهر للزوار تحذير \"غير آمن\" في المتصفح. كما أن الموقع غير متوافق مع الجوال، فيظهر صغيراً جداً على شاشة الهاتف. وتذييل الموقع ما زال يقول © ٢٠١٩.\n\nهل ترغبون أن أرسل لكم فيديو مجانياً مدته دقيقتان يوضح الحلول؟\n\nمع خالص التحية،\nسارة مالك",
+        "whatsapp": "مرحباً فريق عيادة Old Smile Dental Clinic، أنا سارة من استوديو Northlight. موقعكم يظهر \"غير آمن\" في المتصفح ولا يتوافق مع الجوال. هل أرسل لكم فيديو مجانياً قصيراً يوضح الحل؟"
+      }
+    },
+    {
+      "lead_id": "sahara-dental-care",
+      "en": {
+        "subject": "Sahara Dental Care: your SSL expires in 9 days",
+        "email": "Hi Sahara Dental Care team,\n\nI'm Sara from Northlight Web Studio in Business Bay. Your website's SSL certificate expires on 2027-01-10, only 9 days from now; after that, visitors will see a full-page security warning. Your footer still shows © 2023, and there's no WhatsApp button, which most Dubai patients now expect. Your website is not mobile-friendly either. Bright Dental Studio already has all of this.\n\nI can renew the certificate, add a WhatsApp button and refresh the footer this week.\n\nWould a free 2-minute screen recording of the fixes be useful?\n\nKind regards,\nSara Malik\nNorthlight Web Studio",
+        "whatsapp": "Hi Sahara Dental Care team, Sara from Northlight Web Studio here. Your website's security certificate expires in 9 days, and the site has no WhatsApp button. Shall I send a free 2-minute video showing both fixes?"
+      },
+      "ar": {
+        "subject": "عيادة صحارى: شهادة الأمان تنتهي خلال ٩ أيام",
+        "email": "السلام عليكم فريق عيادة صحارى لطب الأسنان،\n\nأنا سارة من استوديو Northlight للتصميم في الخليج التجاري. لاحظت أن شهادة الأمان SSL لموقعكم تنتهي خلال ٩ أيام، وبعدها سيظهر للزوار تحذير أمني يمنعهم من فتح الموقع. كما أن الموقع لا يحتوي على زر واتساب، وتذييل الموقع ما زال يعرض © ٢٠٢٣. والموقع بطيء جداً ويستغرق ٨ ثوانٍ للتحميل.\n\nيسعدني أن أرسل لكم فيديو مجانياً مدته دقيقتان يوضح الحلول.\n\nمع خالص التحية،\nسارة مالك",
+        "whatsapp": "مرحباً فريق عيادة صحارى، أنا سارة من استوديو Northlight. شهادة الأمان لموقعكم تنتهي خلال ٩ أيام، ولا يوجد زر واتساب في الموقع. هل أرسل لكم فيديو قصيراً مجانياً يوضح الحل؟"
+      }
+    },
+    {
+      "lead_id": "al-barsha-family-dentist",
+      "en": {
+        "subject": "Al Barsha Family Dentist: patients can't find a website",
+        "email": "Hi Al Barsha Family Dentist team,\n\nI'm Sara from Northlight Web Studio. Your Google listing has great reviews, but there is no website linked to it, so patients who want to check your services or book online have nowhere to go.\n\nI build fast one-page clinic sites with tap-to-call, WhatsApp and online booking. Would a free 2-minute mock-up for your clinic be useful?\n\nBest regards,\nSara Malik\nNorthlight Web Studio",
+        "whatsapp": "Hi Al Barsha Family Dentist team, Sara from Northlight Web Studio. Your listing has no website, so patients can't book online. May I send a free mock-up of a one-page site for your clinic?"
+      },
+      "ar": {
+        "subject": "عيادة البرشاء: لا يوجد موقع مرتبط بصفحتكم",
+        "email": "السلام عليكم فريق عيادة البرشاء لطب الأسنان،\n\nأنا سارة من استوديو Northlight. صفحتكم على الخرائط فيها تقييمات ممتازة، لكن لا يوجد موقع مرتبط بها، فلا يجد المرضى مكاناً للاطلاع على خدماتكم أو الحجز.\n\nهل ترغبون في تصميم تجريبي مجاني لموقع من صفحة واحدة؟\n\nمع خالص التحية،\nسارة مالك",
+        "whatsapp": "مرحباً فريق عيادة البرشاء، أنا سارة من استوديو Northlight. لا يوجد موقع مرتبط بصفحتكم، لذلك لا يستطيع المرضى الحجز عبر الإنترنت. هل أرسل لكم تصميماً تجريبياً مجانياً؟"
+      }
+    }
+  ]
+}
