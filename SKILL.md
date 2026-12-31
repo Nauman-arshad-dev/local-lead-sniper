@@ -9,7 +9,7 @@ description: >-
   outreach, or cold-pitch drafts for a web design, SEO or marketing service. English by default, Arabic or
   bilingual for Gulf cities. You do the search and the writing; a deterministic Python auditor fetches the
   real sites and deletes any pitch claim the audit doesn't back. No API key needed.
-version: 1.0.0
+version: 1.0.1
 license: MIT
 compatibility: >-
   Python 3.10+, standard library only (nothing to pip install). Lead discovery uses the host agent's own
@@ -46,7 +46,7 @@ outputs:
     description: Audit-Evidence.json (every finding with literal evidence and metrics) and Pitch-Report.json (every removed sentence and why).
 metadata:
   author: Nauman Arshad
-  version: "1.0.0"
+  version: "1.0.1"
   homepage: https://github.com/Nauman-arshad-dev/local-lead-sniper
 ---
 

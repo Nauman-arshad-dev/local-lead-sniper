@@ -275,7 +275,7 @@ SCHEMAS = {
         ],
     },
     "audit": {
-        "version": "1.0.0",
+        "version": "1.0.1",
         "query": {"niche": "dentists", "city": "Dubai", "country": "AE", "whatsapp_first": True,
                   "booking_niche": True, "suggested_lang": "both"},
         "leads": [

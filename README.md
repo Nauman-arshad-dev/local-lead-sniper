@@ -123,7 +123,7 @@ local-lead-sniper/
 ├── render.py               # Markdown table, CSV, pitch files, reports
 ├── rules.py                # Region data (cities, WhatsApp-first markets, booking niches), rules, schemas
 ├── examples/               # Sample leads, sample pitches (with planted errors), sample output
-└── tests/                  # 79 offline unit tests + saved HTML fixtures
+└── tests/                  # 87 offline unit tests + saved HTML fixtures
 ```
 
 ## Tests

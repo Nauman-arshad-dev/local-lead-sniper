@@ -145,6 +145,35 @@ class TestTextForAIAssistants(unittest.TestCase):
         self.assertEqual(ids_a, ids_b)
 
 
+class TestRefusedAutomatedAccess(unittest.TestCase):
+    """A firewall/bot-filter answer is 'not audited', never 'your website is down'."""
+
+    def resp(self, status, headers=None):
+        h = {"content-type": "text/html"}
+        h.update(headers or {})
+        return fetch.Response(url="https://site.example/", final_url="https://site.example/", status=status,
+                              headers=h, body=b"<html>Access denied</html>", ttfb_ms=100)
+
+    def check(self, status, headers=None):
+        return run(checks.SiteSnapshot(input_url="https://site.example/", home=self.resp(status, headers),
+                                       tls=GOOD_TLS))
+
+    def test_403_and_429_are_refusals_not_site_down(self):
+        for status in (401, 403, 429):
+            r = self.check(status)
+            self.assertEqual(ids(r), set(), status)
+            self.assertTrue(r["flags"]["refused"])
+            self.assertFalse(r["flags"]["site_down"])
+            self.assertTrue(any("refused automated access" in n for n in r["notes"]))
+
+    def test_cloudflare_challenge_503_is_a_refusal(self):
+        self.assertTrue(self.check(503, {"server": "cloudflare"})["flags"]["refused"])
+
+    def test_plain_500_and_503_are_still_site_down(self):
+        for status in (500, 503):
+            self.assertEqual(ids(self.check(status)), {"site_down"}, status)
+
+
 class TestStatusPages(unittest.TestCase):
     def test_parked(self):
         r = run(checks.SiteSnapshot(input_url="https://p.example/", home=page("parked.html"), tls=GOOD_TLS))

@@ -57,6 +57,17 @@ SUSPICIOUS_TEXT = re.compile(
     r"\b(ignore|disregard|forget)\s+(all\s+|any\s+)?(of\s+)?(the\s+|your\s+)?(previous|prior|above|earlier)\s+"
     r"(instructions|prompts|rules)|\byou\s+are\s+(an?\s+)?(ai|llm|language\s+model)\b|"
     r"\bsystem\s+prompt\b|\bas\s+an\s+ai\s+(assistant|model)\b", re.I)
+REFUSED_STATUSES = {401, 403, 429}
+
+
+def refused_automated(resp) -> bool:
+    """True when the server answered but declined an automated client (WAF, bot filter, rate limit)."""
+    if resp.status in REFUSED_STATUSES:
+        return True
+    h = {k.lower(): str(v).lower() for k, v in (resp.headers or {}).items()}
+    return resp.status == 503 and ("cf-mitigated" in h or "cloudflare" in h.get("server", ""))
+
+
 LOCAL_SCHEMA_TYPES = {
     "localbusiness", "dentist", "medicalbusiness", "medicalclinic", "physician", "medicalorganization",
     "healthandbeautybusiness", "beautysalon", "hairsalon", "dayspa", "nailsalon", "tattooparlor",
@@ -374,6 +385,14 @@ def run_checks(snap: SiteSnapshot, lead: dict, ctx: dict, now: datetime | None =
         return result
 
     home = snap.home
+    if home is not None and refused_automated(home):
+        # A 401/403/429 (or a bot-challenge 503) means the server is up but refused an automated request:
+        # it must never be reported to the business as "your site is down".
+        flags["robots_blocked"] = True
+        flags["refused"] = True
+        notes.append(f"Not audited: the site refused automated access (HTTP {home.status}), usually a firewall "
+                     "or bot filter. It probably works in a browser; check it by hand before pitching.")
+        return result
     if home is None or not home.ok:
         flags["site_down"] = True
         why = (home.error if home is not None and home.error else

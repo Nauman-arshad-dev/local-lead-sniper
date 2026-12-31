@@ -67,6 +67,9 @@ def activity(lead: dict, audit: dict, now: datetime) -> tuple[str, list[str]]:
     if audit.get("reachable") and not flags.get("parked"):
         return "unconfirmed", reasons + ["Only the live website shows the business exists; add the listing's "
                                          "status or newest review date to confirm."]
+    if flags.get("refused"):
+        return "unconfirmed", reasons + ["The website refused the automated check, so it could not confirm "
+                                         "the business is active."]
     return "unconfirmed" if (reviews or lead.get("phone")) else "inactive", \
         reasons + ["No listing activity data and no working website."]
 
@@ -93,10 +96,12 @@ def score_lead(lead: dict, audit: dict, now: datetime | None = None) -> dict:
 
     if str(lead.get("is_chain")).strip().lower() in ("true", "1", "yes", "y"):
         return skip("Chain or franchise: usually has in-house or agency marketing.")
-    if act == "inactive":
-        return skip("Business does not look active.")
+    if flags.get("refused"):
+        return skip("Not audited: the site refused automated access; review it by hand in a browser.")
     if flags.get("robots_blocked"):
         return skip("Not audited (robots.txt or blocked host); review by hand.")
+    if act == "inactive":
+        return skip("Business does not look active.")
     if flags.get("parked"):
         return skip("Domain is parked or for sale: check the business still owns it before pitching.")
 

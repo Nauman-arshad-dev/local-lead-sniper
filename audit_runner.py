@@ -41,7 +41,7 @@ import render
 import rules
 import score
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 EXIT_OK, EXIT_INPUT, EXIT_REVIEW = 0, 2, 3
 MAX_LEADS = 25
 MAX_INPUT_BYTES = 2 * 1024 * 1024

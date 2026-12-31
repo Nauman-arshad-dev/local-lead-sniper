@@ -133,6 +133,45 @@ class TestArabicSentences(unittest.TestCase):
         self.assertFalse(judge("كنت مريضاً في عيادتكم.")[0] and judge("كنت مريض في عيادتكم.")[0])
 
 
+class TestAppointmentWording(unittest.TestCase):
+    """'appointment' / موعد / مواعيد alone is a booking claim; next to an SEO subject it means opening hours."""
+
+    SEO_LEAD = dict(LEAD, audit=dict(LEAD["audit"], findings=LEAD["audit"]["findings"] + [
+        finding("no_local_schema", "No LocalBusiness structured data (schema.org JSON-LD) on the homepage.")]))
+
+    def test_schema_sentence_mentioning_hours_is_kept(self):
+        ok, _, cited = judge("The site has no LocalBusiness schema, which helps Google show your appointment "
+                             "hours.", self.SEO_LEAD)
+        self.assertTrue(ok)
+        self.assertEqual(cited, ["no_local_schema"])
+        ok, _, cited = judge("كما لا يحتوي الموقع على بيانات LocalBusiness المنظمة التي تساعد Google على عرض "
+                             "مواعيدكم وموقعكم في نتائج البحث المحلية.", self.SEO_LEAD)
+        self.assertTrue(ok)
+        self.assertEqual(cited, ["no_local_schema"])
+
+    def test_citation_names_only_the_specific_finding(self):
+        lead = dict(self.SEO_LEAD, audit=dict(self.SEO_LEAD["audit"], findings=self.SEO_LEAD["audit"]["findings"] + [
+            finding("missing_h1", "The homepage has no H1 heading."),
+            finding("no_maps_link", "No Google Maps link or embedded map on the homepage.")]))
+        self.assertEqual(judge("Google can't read your hours: there is no LocalBusiness schema.", lead)[2],
+                         ["no_local_schema"])
+        self.assertEqual(judge("Your SEO is missing basics that Google looks for.", lead)[2],
+                         ["missing_h1", "no_local_schema", "no_maps_link"])     # nothing specific named
+
+    def test_appointment_claims_alone_still_need_a_booking_finding(self):
+        self.assertFalse(judge("Patients can't make an appointment online.")[0])
+        self.assertFalse(judge("Patients cannot schedule a visit without calling.")[0])
+        self.assertFalse(judge("لا يمكن للمرضى تحديد موعد دون الاتصال.")[0])
+
+    def test_arabic_tap_to_call_wording_is_cited(self):
+        lead = dict(LEAD, audit=dict(LEAD["audit"], findings=LEAD["audit"]["findings"] + [
+            finding("no_click_to_call", "No tap-to-call (tel:) link on the homepage.")]))
+        ok, _, cited = judge("ولا يوجد رابط اتصال مباشر بلمسة واحدة.", lead)
+        self.assertTrue(ok)
+        self.assertEqual(cited, ["no_click_to_call"])
+        self.assertFalse(judge("ولا يوجد رابط اتصال مباشر بلمسة واحدة.")[0])     # LEAD has no such finding
+
+
 class TestUmbrellaFindings(unittest.TestCase):
     def test_no_website_backs_feature_claims_but_not_speed(self):
         lead = dict(LEAD, audit={"findings": [finding("no_website", "The business listing shows no website.",

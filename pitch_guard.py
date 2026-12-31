@@ -41,11 +41,12 @@ PRIMARY = {
               r"oversized|بطيء|بطء|سرعة|ثوان|ثانية|ميغابايت|ميجابايت|وقت التحميل",
               {"slow_response", "heavy_page", "heavy_images", "no_lazy_loading"}),
     "call": (r"tap[- ]to[- ]call|click[- ]to[- ]call|call button|tap (the|your) number|زر الاتصال|"
-             r"الاتصال المباشر|اتصال بنقرة|الاتصال بنقرة",
+             r"الاتصال المباشر|اتصال مباشر|اتصال بنقرة|الاتصال بنقرة|اتصال بلمسة|الاتصال بلمسة",
              {"no_click_to_call"}),
     "whatsapp": (r"whats\s?app|واتساب|واتس اب|الواتس",
                  {"no_whatsapp"}),
-    "booking": (r"\bbook(ing)?\b|appointment|reserv|schedul|حجز|احجز|موعد|مواعيد",
+    "booking": (r"\bbook(ing|ed|s)?\b|online appointment|appointments? online|reserv|schedul(e|ing) online|"
+                r"حجز|احجز|الحجز",
                 {"no_online_booking"}),
     "form": (r"\bforms?\b|quote request|request a quote|نموذج|استمارة",
              {"no_lead_form", "no_online_booking"}),
@@ -155,9 +156,33 @@ def _close(value: float, allowed: list[float]) -> bool:
     return any(abs(value - a) <= max(0.15, 0.15 * abs(a)) for a in allowed)
 
 
+# When a sentence names one specific item, cite just that finding rather than every finding of its topic.
+SPECIFIC = [
+    (re.compile(r"schema|structured data|localbusiness|البيانات المنظمة|بيانات .{0,20}المنظمة", re.I),
+     {"no_local_schema"}),
+    (re.compile(r"meta description|snippet|الوصف التعريفي|وصف الصفحة", re.I), {"missing_meta_description"}),
+    (re.compile(r"\bh1\b|main heading|headline|العنوان الرئيسي", re.I), {"missing_h1"}),
+    (re.compile(r"\bmaps?\b|directions|الخريطة|خرائط", re.I), {"no_maps_link"}),
+    (re.compile(r"title tag|page title|عنوان الصفحة", re.I), {"missing_title", "title_missing_city"}),
+]
+
+
+def _narrow(sentence: str, hits: list[str]) -> list[str]:
+    named = set().union(*(flaws for rx, flaws in SPECIFIC if rx.search(sentence)))
+    narrowed = [h for h in hits if h in named]
+    return narrowed or hits
+
+
+# Words that mean "booking" only when nothing else in the sentence is the subject: "Google can show your
+# appointment hours" (موعد/مواعيد also means opening times) is an SEO sentence, not a booking claim.
+SOFT_BOOKING = re.compile(r"appointment|schedul|موعد|مواعيد", re.I)
+
+
 def _topics(sentence: str) -> tuple[dict, dict]:
     prim = {k: v[1] for k, v in PRIMARY.items() if re.search(v[0], sentence, re.I)}
     ctx = {k: v[1] for k, v in CONTEXT.items() if re.search(v[0], sentence, re.I)}
+    if not prim and not ctx and SOFT_BOOKING.search(sentence):
+        prim["booking"] = PRIMARY["booking"][1]
     return prim, ctx
 
 
@@ -203,9 +228,9 @@ def judge_sentence(sentence: str, found: set[str], years: set[int], nums: dict[s
         hit = sorted(flaws & found)
         if not hit:
             return False, f"claims a {topic} problem the audit did not find", []
-        cited += hit
+        cited += _narrow(plain, hit)
     for topic, flaws in ctx.items():
-        cited += sorted(flaws & found)
+        cited += _narrow(plain, sorted(flaws & found))
     for y in YEAR_RE.findall(plain):
         if int(y) not in years:
             return False, f"quotes the year {y}, which is not in the audit evidence", []

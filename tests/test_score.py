@@ -56,6 +56,13 @@ class TestTiers(unittest.TestCase):
 
 
 class TestSkips(unittest.TestCase):
+    def test_refused_site_is_skipped_as_not_audited_not_inactive(self):
+        lead = {"name": "B", "website": "https://b.example/"}          # no listing activity data at all
+        s = score.score_lead(lead, audit(reachable=False, robots_blocked=True, refused=True), NOW)
+        self.assertEqual((s["tier"], s["opportunity"]), ("Skip", 0))
+        self.assertIn("refused automated access", s["reasons"][0])
+        self.assertEqual(s["activity"], "unconfirmed")      # a firewall is not evidence the business closed
+
     def test_closed_listing(self):
         lead = dict(ACTIVE, status="CLOSED_PERMANENTLY")
         s = score.score_lead(lead, audit(f("no_https", "critical")), NOW)
