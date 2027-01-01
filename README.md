@@ -150,7 +150,7 @@ isn't in the audit.
 **Which languages?** English and Arabic pitches; the checks understand Arabic pages, Arabic city names,
 Arabic booking links and Arabic-Indic digits.
 
-## More Zero-Dependency Agensi Skills by Nauman
+## More Agensi Skills by Nauman
 
 All three skills are on GitHub and available on [Agensi.io](https://www.agensi.io).
 
